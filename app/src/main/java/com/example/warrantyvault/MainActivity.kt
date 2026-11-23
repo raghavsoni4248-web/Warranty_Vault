@@ -22,6 +22,7 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -49,12 +50,12 @@ class MainActivity : AppCompatActivity() {
     private lateinit var ivReceiptPreview: ImageView
     private lateinit var btnSelectDate: Button
     private lateinit var llReceiptContainer: LinearLayout
+    private lateinit var progressBar: ProgressBar
 
     private lateinit var etItemName: EditText
     private lateinit var etStoreName: EditText
     private lateinit var etPrice: EditText
 
-    // Live countdown timer handler to refresh cards every minute
     private val countdownHandler = Handler(Looper.getMainLooper())
     private val countdownRunnable = object : Runnable {
         override fun run() {
@@ -67,6 +68,7 @@ class MainActivity : AppCompatActivity() {
         if (result.resultCode == RESULT_OK) {
             val bitmap = result.data?.extras?.get("data") as? Bitmap
             if (bitmap != null) {
+                progressBar.visibility = View.VISIBLE
                 val file = File(filesDir, "receipt_${System.currentTimeMillis()}.jpg")
                 val out = FileOutputStream(file)
                 bitmap.compress(Bitmap.CompressFormat.JPEG, 100, out)
@@ -92,7 +94,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // Load theme preference before layout is inflated
         val sharedPref = getSharedPreferences("ThemePrefs", Context.MODE_PRIVATE)
         val isDarkMode = sharedPref.getBoolean("isDarkMode", false)
         if (isDarkMode) {
@@ -128,6 +129,7 @@ class MainActivity : AppCompatActivity() {
         val btnTestNotification = findViewById<Button>(R.id.btnTestNotification)
         ivReceiptPreview = findViewById(R.id.ivReceiptPreview)
         llReceiptContainer = findViewById(R.id.llReceiptContainer)
+        progressBar = findViewById(R.id.progressBar)
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
@@ -215,6 +217,7 @@ class MainActivity : AppCompatActivity() {
 
         recognizer.process(image)
             .addOnSuccessListener { visionText: Text ->
+                progressBar.visibility = View.GONE
                 val textLines = visionText.text.split("\n").map { it.trim() }.filter { it.isNotEmpty() }
                 if (textLines.isEmpty()) return@addOnSuccessListener
 
@@ -251,6 +254,10 @@ class MainActivity : AppCompatActivity() {
                     selectedPurchaseDate = dateMatch.value.replace('/', '-')
                     btnSelectDate.text = "Purchased: $selectedPurchaseDate"
                 }
+            }
+            .addOnFailureListener {
+                progressBar.visibility = View.GONE
+                Toast.makeText(this, "Failed to scan receipt text", Toast.LENGTH_SHORT).show()
             }
     }
 
