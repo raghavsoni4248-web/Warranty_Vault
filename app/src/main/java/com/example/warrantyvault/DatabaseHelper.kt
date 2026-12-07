@@ -10,7 +10,7 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
 
     companion object {
         private const val DATABASE_NAME = "warranty_vault.db"
-        private const val DATABASE_VERSION = 3 // Upgraded version for Maintenance feature
+        private const val DATABASE_VERSION = 4 // Bumped version to reset schema cleanly
 
         // Receipts Table
         const val TABLE_RECEIPTS = "receipts"
@@ -103,11 +103,11 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
 
     fun getTasksForReceipt(receiptId: Long): Cursor {
         val db = this.readableDatabase
-        return db.rawQuery("SELECT * FROM $TABLE_MAINTENANCE WHERE$COLUMN_RECEIPT_ID = ?", arrayOf(receiptId.toString()))
+        return db.rawQuery("SELECT * FROM $TABLE_MAINTENANCE WHERE $COLUMN_RECEIPT_ID = ?", arrayOf(receiptId.toString()))
     }
 
     fun getAllItems(): Cursor {
         val db = this.readableDatabase
-        return db.rawQuery("SELECT * FROM $TABLE_RECEIPTS ORDER BY$COLUMN_ID DESC", null)
+        return db.rawQuery("SELECT * FROM $TABLE_RECEIPTS ORDER BY $COLUMN_ID DESC", null)
     }
 }
