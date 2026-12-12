@@ -1,88 +1,144 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-android:layout_width="match_parent"
-android:layout_height="match_parent"
-android:background="@color/card_background"
-android:padding="20dp">
-
-<LinearLayout
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical">
+    android:layout_height="match_parent"
+    android:background="@color/card_background"
+    android:padding="16dp">
 
-    <TextView
-        android:id="@+id/tvHeaderTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="🛠️ Maintenance &amp; Care Hub"
-        android:textColor="@color/primary_navy"
-        android:textSize="22sp"
-        android:textStyle="bold" />
-
-    <TextView
-        android:id="@+id/tvItemSubheader"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:text="Configure routine upkeep and digital manual notes"
-        android:textColor="@color/text_secondary"
-        android:textSize="14sp" />
-
-    <!-- Form Box -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
         android:orientation="vertical">
 
-        <EditText
-            android:id="@+id/etTaskTitle"
+        <!-- Header -->
+        <TextView
+            android:id="@+id/tvMaintenanceHeader"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Task Title (e.g., Replace Air Filter)"
-            android:inputType="textCapWords" />
+            android:text="🛠️ Maintenance and Playbooks"
+            android:textColor="@color/primary_navy"
+            android:textSize="22sp"
+            android:textStyle="bold" />
 
-        <EditText
-            android:id="@+id/etIntervalDays"
+        <TextView
+            android:id="@+id/tvMaintenanceSubtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:hint="Repeat Interval in Days (e.g., 90)"
-            android:inputType="number" />
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:text="Guided checklists, intervals and service logs"
+            android:textColor="#64748B"
+            android:textSize="14sp" />
 
-        <EditText
-            android:id="@+id/etManualNotes"
+        <!-- Create Playbook Card -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:gravity="top"
-            android:hint="Manual Notes / Part #s / Specs"
-            android:inputType="textMultiLine"
-            android:minLines="3" />
+            android:background="@android:color/white"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-        <Button
-            android:id="@+id/btnSaveTask"
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Create Guided Playbook"
+                android:textColor="@color/primary_navy"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Quick-Fill Template:"
+                android:textColor="#64748B"
+                android:textSize="12sp" />
+
+            <Spinner
+                android:id="@+id/spinnerPlaybookTemplate"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="4dp" />
+
+            <EditText
+                android:id="@+id/etTaskTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="Playbook Title (e.g. Clean AC Mesh Filter)"
+                android:inputType="textCapSentences" />
+
+            <EditText
+                android:id="@+id/etIntervalDays"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="Repeat Every X Days (e.g. 30)"
+                android:inputType="number" />
+
+            <EditText
+                android:id="@+id/etPlaybookStepsInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="top"
+                android:hint="Checklist Steps (one step per line)"
+                android:inputType="textMultiLine|textCapSentences"
+                android:minLines="3" />
+
+            <EditText
+                android:id="@+id/etManualNotes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="Model / Part Numbers / Manual Notes"
+                android:inputType="textMultiLine|textCapSentences"
+                android:minLines="2" />
+
+            <Button
+                android:id="@+id/btnSavePlaybook"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:backgroundTint="@color/primary_navy"
+                android:text="Save Playbook and Set Reminder" />
+        </LinearLayout>
+
+        <!-- Active Playbooks Section -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Active Maintenance Playbooks"
+            android:textColor="@color/primary_navy"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/llPlaybooksContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:backgroundTint="@color/accent_blue"
-            android:text="Schedule Maintenance Task" />
+            android:layout_marginTop="8dp"
+            android:orientation="vertical" />
+
+        <!-- Service History Section -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Completed Service Log"
+            android:textColor="@color/primary_navy"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/llHistoryContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="24dp"
+            android:orientation="vertical" />
+
     </LinearLayout>
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:text="Scheduled Care Tasks"
-        android:textColor="@color/primary_navy"
-        android:textSize="18sp"
-        android:textStyle="bold" />
-
-    <LinearLayout
-        android:id="@+id/llTasksList"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:orientation="vertical" />
-</LinearLayout>
 </ScrollView>
