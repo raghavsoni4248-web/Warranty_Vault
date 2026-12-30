@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg_surface">#F8FAFC</color>
-    <color name="primary_navy">#0F172A</color>
+    <color name="primary_navy">#1E3A8A</color>
     <color name="accent_blue">#2563EB</color>
     <color name="accent_emerald">#059669</color>
-    <color name="accent_amber">#D97706</color>
-    <color name="text_primary">#1E293B</color>
-    <color name="text_secondary">#64748B</color>
-    <color name="card_background">#FFFFFF</color>
+    <color name="card_background">#F1F5F9</color>
+    <color name="surface_bg">#F8FAFC</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#475569</color>
+    <color name="border_subtle">#CBD5E1</color>
+    <color name="input_bg">#FFFFFF</color>
 </resources>
